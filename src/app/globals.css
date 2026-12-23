@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7fb; /* papel */
+  --foreground: #1c2340; /* tinta */
+  --muted: #5a6079; /* grafite */
+  --border: #d9dce8; /* linha */
+  --surface: #ffffff;
+  --marker: #ffd84d; /* marca-texto: votos dados */
+  --marker-foreground: #1c2340;
+  /* Cor de destaque; sobrescrita por projeto (tenant) via style inline. */
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131726;
+    --foreground: #e6e8f2;
+    --muted: #9aa0b8;
+    --border: #2a3047;
+    --surface: #1a1f33;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-marker: var(--marker);
+  --color-marker-foreground: var(--marker-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-bricolage);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}

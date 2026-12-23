@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.claude
+.env*
+!.env.example
+public/media
+npm-debug.log*
+*.tsbuildinfo
+Dockerfile
+docker-compose.yml

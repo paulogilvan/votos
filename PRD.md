@@ -179,6 +179,17 @@ Criar uma plataforma enxuta de **roadmap público orientado por votação**, que
 |Estilo|TailwindCSS com tema customizável via CSS variables (cor fornecida pelo projeto)|
 |Validação|Zod (formulários, payloads de API)|
 
+### Padrão de projeto: camada de serviços (`src/services`)
+
+**Regra obrigatória em todas as sprints:** rotas nunca acessam o banco de dados diretamente. Todas as consultas e escritas ficam em funções dentro de `src/services`, e a rota apenas usa essas funções.
+
+* **Vale para:** API routes (`route.ts`), Server Actions, páginas, layouts, componentes e middleware.
+* **Proibido fora de `src/services`:** importar `@/db` ou `drizzle-orm`, ou executar SQL. A única exceção é a infraestrutura do próprio banco (`src/db`, `drizzle.config.ts` e migrations).
+* **Organização:** um arquivo por domínio, ex: `projects.ts`, `suggestions.ts`, `comments.ts`, `votes.ts`. Cada arquivo começa com `import "server-only"`.
+* **Responsabilidade da rota:** ler a requisição, validar com Zod, verificar autenticação, chamar o serviço e montar a resposta HTTP.
+* **Responsabilidade do serviço:** executar as operações de banco (incluindo transações) e as regras de negócio ligadas a elas, retornando dados ou erros de domínio, nunca objetos `Request`/`Response`.
+* **Multi‑tenancy:** funções que acessam sugestões, comentários ou votos recebem o `projectId` e filtram por ele.
+
 ### Rotas (grupos de pastas)
 
 * **Grupo `(site)`**: Landing page.
